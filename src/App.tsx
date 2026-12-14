@@ -10,7 +10,12 @@ import type { Lang } from "./lib/i18n";
 import { detectLang, ensureLocale, isLocaleLoaded, isRtl, storeLang } from "./lib/i18n";
 import { useReveal } from "./lib/useReveal";
 import { addToCompare } from "./lib/prefs";
-import { useAnalyzeLaunch } from "./lib/announcements";
+import {
+  dismissAnnouncement,
+  useAnalyzeLaunch,
+  useVeyvroAd,
+  VEYVRO_PARTNER,
+} from "./lib/announcements";
 import { isShellMetaRoute, usePageMeta } from "./lib/seo";
 import Navigation from "./components/Navigation";
 import Hero from "./components/Hero";
@@ -115,6 +120,7 @@ const AnalyzeRoutePage = lazy(() => import("./pages/AnalyzePage"));
 const AnalyzeLaunchModal = lazy(
   () => import("./features/analyze/promo/AnalyzeLaunchModal"),
 );
+const VeyvroAdModal = lazy(() => import("./features/veyvro/VeyvroAdModal"));
 
 export function Homepage({
   lang,
@@ -129,7 +135,8 @@ export function Homepage({
   const [finderOpen, setFinderOpen] = useState(false);
   const [compareOpen, setCompareOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [launchOpen, setLaunchOpen] = useAnalyzeLaunch(location.pathname);
+  const [veyvroOpen, setVeyvroOpen] = useVeyvroAd(location.pathname);
+  const [launchOpen, setLaunchOpen] = useAnalyzeLaunch(location.pathname, veyvroOpen);
 
   useReveal();
 
@@ -253,6 +260,17 @@ export function Homepage({
             lang={lang}
             open={launchOpen}
             onClose={() => setLaunchOpen(false)}
+          />
+        </Suspense>
+      )}
+      {veyvroOpen && (
+        <Suspense fallback={null}>
+          <VeyvroAdModal
+            lang={lang}
+            onClose={() => {
+              dismissAnnouncement(VEYVRO_PARTNER);
+              setVeyvroOpen(false);
+            }}
           />
         </Suspense>
       )}

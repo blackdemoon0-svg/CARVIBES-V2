@@ -1,0 +1,460 @@
+.veyvro-ad-backdrop {
+  position: fixed;
+  z-index: 110;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 3vw, 34px);
+  overflow-y: auto;
+  background: rgba(2, 6, 12, .8);
+  -webkit-backdrop-filter: blur(11px);
+  backdrop-filter: blur(11px);
+  animation: veyvro-backdrop-in .62s cubic-bezier(.2, .72, .24, 1) both;
+}
+
+.veyvro-ad-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+  width: min(100%, 1060px);
+  min-height: 600px;
+  overflow: hidden;
+  border: 1px solid rgba(194, 172, 132, .28);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(31, 93, 132, .16), transparent 47%),
+    linear-gradient(135deg, #0d1622 0%, #080d15 62%, #101015 100%);
+  box-shadow: 0 45px 130px rgba(0, 0, 0, .72), 0 0 0 1px rgba(255, 255, 255, .035) inset;
+  transform-style: preserve-3d;
+  transform-origin: 50% 45%;
+  will-change: transform, opacity, filter;
+  animation: veyvro-card-in .72s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.veyvro-ad-close {
+  position: absolute;
+  z-index: 6;
+  top: 17px;
+  right: 17px;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(245, 232, 208, .38);
+  border-radius: 50%;
+  background: rgba(7, 12, 18, .78);
+  color: #fffaf2;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, transform .25s ease;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.veyvro-ad-close:hover {
+  transform: rotate(90deg);
+  border-color: rgba(232, 193, 115, .88);
+  background: rgba(58, 29, 34, .95);
+}
+
+.veyvro-ad-close svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.veyvro-ad-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 52px clamp(26px, 4.1vw, 56px) 42px;
+}
+
+.veyvro-ad-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: clamp(27px, 4.4vw, 47px);
+  color: #f6fbff;
+  font-family: var(--font-display, Archivo, sans-serif);
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -.06em;
+}
+
+.veyvro-ad-brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgba(85, 216, 231, .38);
+  border-radius: 11px 4px 11px 4px;
+  background: linear-gradient(145deg, rgba(52, 196, 218, .2), rgba(18, 56, 76, .45));
+  box-shadow: 0 0 25px rgba(47, 204, 230, .12), inset 0 1px rgba(255,255,255,.15);
+}
+
+.veyvro-ad-brand-mark svg { width: 23px; height: 23px; fill: #8beaff; }
+
+.veyvro-ad-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 15px;
+  color: #80dff2;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .17em;
+  line-height: 1.5;
+}
+
+.veyvro-ad-eyebrow span {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #52dff6;
+  box-shadow: 0 0 13px #52dff6;
+}
+
+.veyvro-ad-copy h2 {
+  max-width: 455px;
+  margin: 0;
+  color: #f4f9fc;
+  font-family: var(--font-display, Archivo, sans-serif);
+  font-size: clamp(32px, 4vw, 47px);
+  font-weight: 680;
+  letter-spacing: -.055em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.veyvro-ad-description {
+  max-width: 410px;
+  margin: 17px 0 18px;
+  color: #aab9c8;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.veyvro-ad-offer {
+  display: grid;
+  width: min(100%, 440px);
+  gap: 3px;
+  margin: 0 0 20px;
+  padding: 10px 14px;
+  border: 1px solid rgba(190, 151, 88, .37);
+  border-radius: 12px 4px 12px 4px;
+  background:
+    linear-gradient(105deg, rgba(81, 30, 37, .55), rgba(29, 27, 27, .76) 70%),
+    rgba(15, 17, 22, .9);
+  box-shadow: inset 0 1px rgba(255, 239, 210, .07), 0 9px 28px rgba(0, 0, 0, .14);
+}
+
+.veyvro-ad-offer-line {
+  display: flex;
+  min-height: 23px;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: rgba(248, 239, 225, .88);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.veyvro-ad-offer-line > span {
+  width: 27px;
+  flex: 0 0 27px;
+  color: #d2b783;
+  font-size: 8px;
+  font-weight: 750;
+  letter-spacing: .1em;
+}
+
+.veyvro-ad-offer-line strong {
+  font-weight: 650;
+  letter-spacing: .025em;
+}
+
+.veyvro-ad-offer-line i {
+  color: #c4a36d;
+  font-style: normal;
+  padding: 0 2px;
+}
+
+.veyvro-ad-offer-primary {
+  color: #fff9ef;
+  font-size: 15px;
+  letter-spacing: .035em;
+}
+.veyvro-ad-offer-primary > span { color: #f0d18f; }
+.veyvro-ad-offer-primary strong { font-weight: 800; }
+.veyvro-ad-offer-primary i { color: #f0d18f; }
+.veyvro-ad-offer-chinese strong {
+  font-family: Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: .02em;
+}
+
+.veyvro-ad-cta {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  padding: 0 23px;
+  border: 1px solid rgba(169, 246, 255, .52);
+  border-radius: 14px 4px 14px 4px;
+  background: linear-gradient(110deg, #a7f1ff 0%, #58cee8 58%, #53b5e7 100%);
+  box-shadow: 0 12px 36px -14px rgba(60, 204, 240, .7), inset 0 1px rgba(255, 255, 255, .7);
+  color: #06121b;
+  font-size: 14px;
+  font-weight: 750;
+  text-decoration: none;
+  transition: transform .25s cubic-bezier(.16, 1, .3, 1), box-shadow .25s ease, filter .25s ease;
+}
+
+.veyvro-ad-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 16px 40px -13px rgba(60, 204, 240, .83), inset 0 1px rgba(255, 255, 255, .8);
+}
+
+.veyvro-ad-cta svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .2s ease;
+}
+.veyvro-ad-cta:hover svg { transform: translateX(3px); }
+
+.veyvro-ad-footnote {
+  margin: 14px 0 0;
+  color: #8d806c;
+  font-size: 10px;
+  letter-spacing: .045em;
+}
+
+.veyvro-ad-brand,
+.veyvro-ad-eyebrow,
+.veyvro-ad-copy h2,
+.veyvro-ad-description,
+.veyvro-ad-offer,
+.veyvro-ad-cta,
+.veyvro-ad-footnote {
+  animation: veyvro-content-in .72s cubic-bezier(.16, 1, .3, 1) backwards;
+}
+.veyvro-ad-brand { animation-delay: .16s; }
+.veyvro-ad-eyebrow { animation-delay: .23s; }
+.veyvro-ad-copy h2 { animation-delay: .29s; }
+.veyvro-ad-description { animation-delay: .35s; }
+.veyvro-ad-offer { animation-delay: .4s; }
+.veyvro-ad-cta { animation-delay: .45s; }
+.veyvro-ad-footnote { animation-delay: .51s; }
+
+.veyvro-ad-art {
+  position: relative;
+  display: flex;
+  min-height: 600px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-left: 1px solid rgba(205, 185, 152, .18);
+  background: #090d12;
+  isolation: isolate;
+}
+
+.veyvro-ad-photo {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% center;
+  filter: contrast(1.04) saturate(.8) brightness(.86);
+}
+
+.veyvro-ad-art::before,
+.veyvro-ad-art::after {
+  position: absolute;
+  z-index: 1;
+  content: "";
+  pointer-events: none;
+}
+
+.veyvro-ad-art::before {
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(5, 10, 16, .35), transparent 24%, transparent 61%, rgba(5, 8, 12, .67)),
+    linear-gradient(90deg, rgba(5, 9, 14, .2), transparent 22%, transparent 80%, rgba(57, 30, 21, .1));
+}
+
+.veyvro-ad-art::after {
+  right: -20%;
+  bottom: -30%;
+  left: -20%;
+  height: 46%;
+  border-radius: 50%;
+  background: rgba(218, 175, 100, .11);
+  filter: blur(48px);
+}
+
+.veyvro-ad-winter-wash {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(155deg, rgba(175, 207, 221, .06), transparent 42%, rgba(125, 33, 39, .1));
+  pointer-events: none;
+}
+
+.veyvro-ad-snow {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  opacity: .6;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.4px 1.4px at 14% 18%, rgba(255,255,255,.82) 98%, transparent),
+    radial-gradient(1px 1px at 72% 24%, rgba(255,255,255,.9) 98%, transparent),
+    radial-gradient(1.7px 1.7px at 88% 51%, rgba(255,255,255,.8) 98%, transparent),
+    radial-gradient(1px 1px at 38% 68%, rgba(255,255,255,.68) 98%, transparent),
+    radial-gradient(1.3px 1.3px at 62% 83%, rgba(255,255,255,.78) 98%, transparent),
+    radial-gradient(1px 1px at 23% 90%, rgba(255,255,255,.7) 98%, transparent);
+}
+
+.veyvro-ad-lights {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 7%;
+  right: 7%;
+  display: flex;
+  height: 32px;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-top: 1px solid rgba(221, 198, 158, .32);
+  border-radius: 50% 50% 0 0 / 18px 18px 0 0;
+  pointer-events: none;
+}
+
+.veyvro-ad-lights i {
+  position: relative;
+  top: -2px;
+  width: 5px;
+  height: 7px;
+  border-radius: 2px 2px 4px 4px;
+  background: #ead5a6;
+  box-shadow: 0 0 7px 2px rgba(239, 216, 164, .45);
+}
+.veyvro-ad-lights i:nth-child(3n + 1) { background: #c75d58; box-shadow: 0 0 7px 2px rgba(206, 77, 68, .42); }
+.veyvro-ad-lights i:nth-child(3n + 2) { background: #f5eee1; box-shadow: 0 0 7px 2px rgba(255, 246, 231, .4); }
+
+.veyvro-ad-art-topline {
+  position: absolute;
+  z-index: 4;
+  top: 24px;
+  left: 25px;
+  right: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: rgba(233, 224, 211, .82);
+  font: 600 8px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .14em;
+  text-shadow: 0 1px 8px rgba(0,0,0,.8);
+}
+
+.veyvro-ad-live { display: inline-flex; align-items: center; gap: 7px; color: #f0ddba; }
+.veyvro-ad-live i { width: 5px; height: 5px; border-radius: 50%; background: #b65d52; box-shadow: 0 0 8px rgba(226, 110, 89, .8); }
+
+.veyvro-ad-art-caption {
+  position: absolute;
+  z-index: 4;
+  bottom: 25px;
+  left: 25px;
+  color: rgba(245, 232, 210, .86);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-shadow: 0 1px 9px rgba(0,0,0,.85);
+}
+
+.veyvro-ad-backdrop.is-closing { animation: veyvro-backdrop-out .36s cubic-bezier(.4, 0, .2, 1) both; }
+.veyvro-ad-backdrop.is-closing .veyvro-ad-card { animation: veyvro-card-out .36s cubic-bezier(.4, 0, .2, 1) both; }
+.veyvro-ad-backdrop.is-closing .veyvro-ad-copy > *,
+.veyvro-ad-backdrop.is-closing .veyvro-ad-art > * { animation: none; }
+
+@keyframes veyvro-backdrop-in {
+  from { opacity: 0; -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); }
+  to { opacity: 1; -webkit-backdrop-filter: blur(11px); backdrop-filter: blur(11px); }
+}
+@keyframes veyvro-backdrop-out {
+  to { opacity: 0; -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); }
+}
+@keyframes veyvro-card-in {
+  0% { opacity: 0; filter: blur(12px); transform: perspective(1500px) translateY(24px) scale(.94) rotateX(2.2deg); }
+  62% { opacity: 1; filter: blur(0); transform: perspective(1500px) translateY(-2px) scale(1.004) rotateX(0); }
+  100% { opacity: 1; filter: blur(0); transform: perspective(1500px) translateY(0) scale(1) rotateX(0); }
+}
+@keyframes veyvro-card-out {
+  to { opacity: 0; filter: blur(8px); transform: perspective(1500px) translateY(12px) scale(.975) rotateX(-1deg); }
+}
+@keyframes veyvro-content-in {
+  from { opacity: 0; filter: blur(5px); transform: translateY(10px); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+
+@media (max-width: 760px) {
+  .veyvro-ad-backdrop { padding: 12px; }
+  .veyvro-ad-card {
+    grid-template-columns: 1fr;
+    width: min(100%, 540px);
+    max-height: calc(100dvh - 24px);
+    min-height: 0;
+    overflow-y: auto;
+    border-radius: 18px;
+  }
+  .veyvro-ad-copy { padding: 28px 26px 25px; }
+  .veyvro-ad-brand { margin-bottom: 22px; font-size: 20px; }
+  .veyvro-ad-brand-mark { width: 30px; height: 30px; }
+  .veyvro-ad-copy h2 { max-width: 420px; padding-right: 18px; font-size: clamp(30px, 7vw, 41px); }
+  .veyvro-ad-description { margin: 13px 0 14px; font-size: 13px; line-height: 1.62; }
+  .veyvro-ad-offer { margin-bottom: 16px; padding: 9px 12px; }
+  .veyvro-ad-offer-primary { font-size: 14px; }
+  .veyvro-ad-cta { min-height: 49px; }
+  .veyvro-ad-footnote { margin-top: 11px; }
+  .veyvro-ad-art {
+    min-height: clamp(220px, 53vw, 285px);
+    border-top: 1px solid rgba(205, 185, 152, .18);
+    border-left: 0;
+  }
+  .veyvro-ad-art-topline { top: 19px; left: 20px; right: 20px; }
+  .veyvro-ad-art-caption { bottom: 16px; left: 20px; }
+  .veyvro-ad-lights { left: 8%; right: 8%; }
+}
+
+@media (max-width: 380px) {
+  .veyvro-ad-copy { padding: 24px 21px 22px; }
+  .veyvro-ad-brand { margin-bottom: 18px; }
+  .veyvro-ad-eyebrow { font-size: 9px; }
+  .veyvro-ad-copy h2 { font-size: 29px; }
+  .veyvro-ad-offer-line { gap: 7px; font-size: 10px; }
+  .veyvro-ad-offer-primary { font-size: 13px; }
+  .veyvro-ad-offer-line > span { width: 24px; flex-basis: 24px; }
+  .veyvro-ad-art { min-height: 210px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .veyvro-ad-backdrop, .veyvro-ad-card,
+  .veyvro-ad-brand, .veyvro-ad-eyebrow, .veyvro-ad-copy h2,
+  .veyvro-ad-description, .veyvro-ad-offer, .veyvro-ad-cta,
+  .veyvro-ad-footnote { animation: none !important; }
+  .veyvro-ad-close, .veyvro-ad-cta, .veyvro-ad-cta svg { transition: none !important; }
+}
