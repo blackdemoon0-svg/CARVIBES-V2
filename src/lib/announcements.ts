@@ -75,20 +75,46 @@ export const ANALYZE_LAUNCH: AnnouncementConfig = {
   quietDays: 60,
 };
 
+/** Veyvro partner campaign — a quiet period keeps the ad from feeling repetitive.
+ * Incrementing the version re-surfaces the refreshed campaign to visitors who
+ * had dismissed an earlier artwork, without clearing their browser storage.
+ */
+export const VEYVRO_PARTNER: AnnouncementConfig = {
+  id: "veyvro-partner",
+  version: 4,
+  quietDays: 30,
+};
+
 /**
  * Homepage controller for the Analyse launch modal: opens once,
  * shortly after first paint, unless dismissed (quiet period) or the
  * visitor is already on /analyze. Returns [open, setOpen].
  */
-export function useAnalyzeLaunch(pathname: string): [boolean, (v: boolean) => void] {
+export function useAnalyzeLaunch(
+  pathname: string,
+  anotherAnnouncementOpen = false,
+): [boolean, (v: boolean) => void] {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (pathname === "/analyze") return;
+    if (pathname === "/analyze" || anotherAnnouncementOpen) return;
     if (!shouldShowAnnouncement(ANALYZE_LAUNCH)) return;
     const id = window.setTimeout(() => setOpen(true), 1400);
     return () => window.clearTimeout(id);
-  }, [pathname]);
+  }, [pathname, anotherAnnouncementOpen]);
 
+  return [open, setOpen];
+}
+
+/**
+ * Homepage-only partner ad. It opens on the homepage's first React render
+ * when eligible, so it is not held behind below-the-fold page sections. Its
+ * lazy-loaded UI keeps the initial site bundle lean. One dismissal suppresses
+ * it for 30 days.
+ */
+export function useVeyvroAd(pathname: string): [boolean, (v: boolean) => void] {
+  const [open, setOpen] = useState(
+    () => pathname === "/" && shouldShowAnnouncement(VEYVRO_PARTNER),
+  );
   return [open, setOpen];
 }
